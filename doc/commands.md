@@ -51,6 +51,7 @@ This following command documentation is generated from the CLI's own built-in he
 * [`status` command](#status-command)
 * [`test` command](#test-command)
     * [`test browser` command](#test-browser-command)
+    * [`test karma` command](#test-karma-command)
 * [`workspace` command](#workspace-command)
 * [`completion` command](#completion-command)
 
@@ -1191,6 +1192,7 @@ $ stripes test
 
 Sub-commands:
 * [`stripes test browser`](#test-browser-command)
+* [`stripes test karma`](#test-karma-command) (deprecated)
 
 Positional | Description | Type | Notes
 ---|---|---|---
@@ -1266,7 +1268,47 @@ Re-run tests in a visible browser when files change:
 $ stripes test browser --watch --headed
 ```
 
-The previous `stripes test karma` command is deprecated and runs `stripes test browser`; `--karma.*` options are ignored.
+The `stripes test karma` command is deprecated; use `stripes test browser` instead.
+
+### `test karma` command
+
+**Deprecated:** use [`test browser`](#test-browser-command). Run the current app module's Karma tests
+
+Usage:
+```
+$ stripes test karma [configFile]
+```
+
+Positional | Description | Type | Notes
+---|---|---|---
+`configFile` | File containing a Stripes tenant configuration | string |
+
+Option | Description | Type | Notes
+---|---|---|---
+`--bundle` | Create and use a production bundle retaining test hooks | boolean |
+`--cache` | Enable webpack's caching for quicker rebuilds during development. | boolean | default: `false`
+`--coverage, --karma.coverage` | Enable Karma coverage reports | boolean |
+`--hasAllPerms` | Set "hasAllPerms" in Stripes config | boolean |
+`--host` | Development server host | string | default: "localhost"
+`--karma` | Options passed to Karma using dot-notation and camelCase: --karma.browsers=Chrome --karma.singleRun |  |
+`--languages` | Languages to include in tenant build | array |
+`--okapi` | Specify an Okapi URL | string |
+`--port` | Development server port | number | default: 3000
+`--stripesConfig` | Stripes config JSON  | string | supports stdin
+`--tenant` | Specify a tenant ID | string |
+`--watch` | Watch test files for changes and rerun tests automatically when changes are saved. | boolean | default: `false`
+
+Examples:
+
+Run tests with Karma for the current app module:
+```
+$ stripes test karma
+```
+
+Run tests with Karma for the current app module with watching enabled:
+```
+$ stripes test karma --watch
+```
 
 ## `workspace` command
 
