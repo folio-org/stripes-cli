@@ -8,7 +8,7 @@
 * Remove `update-notifier` dependency. Re-implement locally. Refs STCLI-288.
 * Use node-native glob functionality in `translate compile`. Refs STCLI-273.
 * Add Playwright (replacing EOL Karma): `stripes test browser` (`--browser`, `--headed`, `--grep`, `--junit`, `--coverage`, `--watch`). `stripes test karma` and its `karma*` dependencies remain, for now, as a deprecated opt-out so in-flight work is not broken; the command prints a deprecation notice. Browsers are installed with `npx playwright install`.
-* Instrument test coverage after esbuild-loader (via babel-loader + istanbul) and enable legacy decorators for test bundles so BigTest interactors keep working.
+* Instrument test coverage after esbuild-loader (via babel-loader + istanbul).
 * Bug fix: `app create` cleans up correct `.git` directory; tests correctly await slow git-clones. Refs STCLI-293.
 * Migrate from `eslint` to `oxlint`. Refs STCLI-290.
 * *BREAKING* bump `@folio/stripes-webpack` to v8, remove `babelOptions` public export and orphaned `@folio/stripes-testing` dependency. Refs STCLI-292.

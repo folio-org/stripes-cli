@@ -58,23 +58,9 @@ describe('The webpack-common module', function () {
   });
 });
 
-describe('The webpack-common coverage and decorator helpers', function () {
+describe('The webpack-common coverage helpers', function () {
   const esbuildUse = () => ({ loader: '/node_modules/esbuild-loader/dist/index.js', options: { loader: 'tsx' } });
   const makeConfig = () => ({ module: { rules: [{ test: /\.js$/, use: [esbuildUse()] }, { test: /\.css$/, use: [{ loader: 'css-loader' }] }] } });
-
-  describe('enableLegacyDecorators function', function () {
-    it('enables experimentalDecorators on the esbuild loader and keeps its options', function () {
-      const config = webpackCommon.enableLegacyDecorators(makeConfig());
-      const options = config.module.rules[0].use[0].options;
-      expect(options.loader).to.equal('tsx');
-      expect(options.tsconfigRaw.compilerOptions.experimentalDecorators).to.equal(true);
-    });
-
-    it('leaves other loaders alone', function () {
-      const config = webpackCommon.enableLegacyDecorators(makeConfig());
-      expect(config.module.rules[1].use[0]).to.deep.equal({ loader: 'css-loader' });
-    });
-  });
 
   describe('enableCoverage function', function () {
     it('adds the istanbul loader as a post-loader for project and @folio sources', function () {
