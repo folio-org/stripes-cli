@@ -168,6 +168,17 @@ describe('The playwright-service', function () {
       expect(this.xml).to.contain('classname="chromium.A"');
     });
 
+    it('uses the full title as the test name when available', function () {
+      const xml = buildJunit([{ title: 't', fullTitle: 'A t', suite: 'A', state: 'passed' }], 'chromium');
+      expect(xml).to.contain('name="A t"');
+    });
+
+    it('includes browser version and user agent when known', function () {
+      const xml = buildJunit(this.results, 'chromium', { version: '1.2.3', userAgent: 'UA' });
+      expect(xml).to.contain('<testsuite name="chromium 1.2.3');
+      expect(xml).to.contain('value="UA"');
+    });
+
     it('escapes XML characters', function () {
       expect(this.xml).to.contain('name="fails &lt;badly&gt;"');
       expect(this.xml).to.contain('message="a &amp; b"');
