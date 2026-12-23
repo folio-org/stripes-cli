@@ -50,6 +50,7 @@ This following command documentation is generated from the CLI's own built-in he
 * [`serve` command](#serve-command)
 * [`status` command](#status-command)
 * [`test` command](#test-command)
+    * [`test browser` command](#test-browser-command)
     * [`test karma` command](#test-karma-command)
 * [`workspace` command](#workspace-command)
 * [`completion` command](#completion-command)
@@ -1190,7 +1191,8 @@ $ stripes test
 ```
 
 Sub-commands:
-* [`stripes test karma`](#test-karma-command)
+* [`stripes test browser`](#test-browser-command)
+* [`stripes test karma`](#test-karma-command) (deprecated)
 
 Positional | Description | Type | Notes
 ---|---|---|---
@@ -1208,14 +1210,84 @@ Option | Description | Type | Notes
 
 Examples:
 
-Run Karma tests for the current app module:
+Run Playwright tests for the current app module:
 ```
-$ stripes test karma
+$ stripes test browser
 ```
+
+### `test browser` command
+
+Run the current app module's tests in a Playwright-driven browser
+
+Usage:
+```
+$ stripes test browser [configFile]
+```
+
+Positional | Description | Type | Notes
+---|---|---|---
+`configFile` | File containing a Stripes tenant configuration | string |
+
+Option | Description | Type | Notes
+---|---|---|---
+`--browser` | Browser to run the tests in | chromium, firefox, webkit | default: "chromium"
+`--bundle` | Create and use a production bundle retaining test hooks | boolean |
+`--cache` | Enable caching of test bundle. Defaults to false. | boolean |
+`--coverage` | Enable coverage reports (artifacts/coverage) | boolean |
+`--file` | Only run test files matching this path or case-insensitive regular expression (repeatable), e.g. button or lib/Button/tests/Button-test.js. | array |
+`--grep` | Only run tests whose full title matches this pattern. | string |
+`--hasAllPerms` | Set "hasAllPerms" in Stripes config | boolean |
+`--headed` | Show the browser window instead of running headless. | boolean |
+`--show` | Show the tests running in a visible browser with DevTools: disables the test timeout and keeps the browser open after the run. | boolean |
+`--host` | Development server host | string | default: "localhost"
+`--junit` | Write a JUnit XML report to artifacts/runTest. | boolean |
+`--languages` | Languages to include in tenant build | array |
+`--okapi` | Specify an Okapi URL | string |
+`--port` | Development server port | number | default: 3000
+`--quiet` | Do not print individual test results while running; only the failures and summary at the end. | boolean |
+`--stripesConfig` | Stripes config JSON  | string | supports stdin
+`--tenant` | Specify a tenant ID | string |
+`--watch` | Watch test files for changes and run tests automatically when changes are saved. | boolean |
+
+Browsers are installed separately with `npx playwright install <browser>`. For `chromium`, if Playwright's own build is not installed, an installed Google Chrome or Microsoft Edge is used instead.
+
+Examples:
+
+Run tests with Playwright for the current app module:
+```
+$ stripes test browser
+```
+
+Run tests and write coverage and JUnit reports:
+```
+$ stripes test browser --coverage --junit
+```
+
+Run the tests of a single file:
+```
+$ stripes test browser --file lib/Button/tests/Button-test.js
+```
+
+Run the tests of every file with "button" in its path:
+```
+$ stripes test browser --file button
+```
+
+Show matching tests running in a visible browser with DevTools, for debugging:
+```
+$ stripes test browser --show --grep "Button"
+```
+
+Re-run tests in a visible browser when files change:
+```
+$ stripes test browser --watch --headed
+```
+
+The `stripes test karma` command is deprecated; use `stripes test browser` instead.
 
 ### `test karma` command
 
-Run the current app module's Karma tests
+(deprecated: use "test browser") Run the current app module's Karma tests
 
 Usage:
 ```
@@ -1229,7 +1301,7 @@ Positional | Description | Type | Notes
 Option | Description | Type | Notes
 ---|---|---|---
 `--bundle` | Create and use a production bundle retaining test hooks | boolean |
-`--cache` | Enable webpack's caching for quicker rebuilds during development. | boolean | default: `false`
+`--cache` | Enable caching of test bundle. Defaults to false. | boolean |
 `--coverage, --karma.coverage` | Enable Karma coverage reports | boolean |
 `--hasAllPerms` | Set "hasAllPerms" in Stripes config | boolean |
 `--host` | Development server host | string | default: "localhost"
@@ -1239,7 +1311,7 @@ Option | Description | Type | Notes
 `--port` | Development server port | number | default: 3000
 `--stripesConfig` | Stripes config JSON  | string | supports stdin
 `--tenant` | Specify a tenant ID | string |
-`--watch` | Watch test files for changes and rerun tests automatically when changes are saved. | boolean | default: `false`
+`--watch` | Watch test files for changes and run tests automatically when changes are saved. | boolean |
 
 Examples:
 
